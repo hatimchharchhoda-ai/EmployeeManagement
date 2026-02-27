@@ -1,0 +1,6 @@
+@newww_HostAddress = http://localhost:5009
+
+GET {{newww_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

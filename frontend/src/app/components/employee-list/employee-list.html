@@ -1,0 +1,85 @@
+<div class="container mt-5">
+
+    <h2 class="mb-3">Employee List</h2>
+
+    <button class="btn btn-primary" (click)="createNew()">Create New</button>
+    <div *ngIf="isCreate" class="container mt-4">
+        <div class="card-shaadow">
+            <form [formGroup]="employeeForm" (ngSubmit)="submit()">
+
+                <div class="grid">
+                    <div class="mb-3">
+                        <label class="form-label">Policy</label>
+                        <select class="form-select" name="PolicyName" formControlName="policyId">
+                            <option [ngValue]="0" disabled selected>select policy</option>
+                            <option *ngFor="let policy of policyList" [ngValue]="policy.id">
+                                {{ policy.name }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input class="form-control" type="text" placeholder="First Name" formControlName="firstName">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input class="form-control" type="text" placeholder="Last Name" formControlName="lastName">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" placeholder="Email" formControlName="email">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">IsActive</label>
+                        <select class="form-select" name="isActive" formControlName="isActive">
+                            <option [ngValue]="true">Yes</option>
+                            <option [ngValue]="false">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" type="submit">
+                    Create User
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+
+        <table class="table table-bordered table-striped" *ngIf="employees.length > 0; else noData">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>PolicyId</th>
+                    <th>FullName</th>
+                    <th>Email</th>
+                    <th>IsActive</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let user of employees">
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.policyId }}</td>
+                    <td>{{ user.firstName }} {{ user.lastName }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.isActive ? "1" : "0"}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ng-template #noData>
+            <div class="no-data">
+                No users found.
+            </div>
+        </ng-template>
+    </div>
+
+
+</div>
